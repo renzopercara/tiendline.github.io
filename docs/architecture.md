@@ -64,6 +64,8 @@ El producto de punto de venta se llama **PuntoVenta** y vive en
   `Ingresar a mi panel`, `Ver módulos`, etc.) apuntan directo a
   `https://www.puntoventa.com.ar` como un `<a href>` real (funciona sin JS).
 - Los enlaces internos de sección (`#productos`, `#servicios`) se mantienen.
+- El header muestra una sola acción de producto (`Ir a PuntoVenta`); no se
+  duplican `Ingresar` ni `Empezar ahora` en la barra superior.
 - La marca propia de Tiendline (logo, nombre, favicon, manifest, header y
   footer) no cambia: el sitio sigue siendo el corporativo de Tiendline.
 - El icono de producto es el oficial de PuntoVenta. Los archivos de

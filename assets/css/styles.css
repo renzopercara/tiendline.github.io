@@ -477,32 +477,11 @@ html:not(.js) .lang-switch {
   height: 48px;
 }
 
-.header-login {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 0 10px;
-  border-radius: 10px;
-  color: var(--muted);
-  font-size: 0.9rem;
-  font-weight: 700;
-  transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
-}
-
-.header-login:hover {
-  color: var(--text);
-  background: rgba(255, 255, 255, 0.05);
-}
-
 .header-cta {
   min-height: 48px;
   padding: 0 16px;
   font-size: 0.9rem;
   white-space: nowrap;
-}
-
-.nav-login-mobile {
-  display: none;
 }
 
 /* Hero */
@@ -1078,14 +1057,6 @@ html:not(.js) .lang-switch {
    -------------------------------------------------------------------------- */
 
 @media (max-width: 920px) {
-  .home-header .header-login {
-    display: none;
-  }
-
-  .home-header .nav-login-mobile {
-    display: block;
-  }
-
   .home-header .primary-nav {
     margin-left: 0;
   }
@@ -1246,14 +1217,6 @@ html:not(.js) .lang-switch {
 
   .home-header .primary-nav {
     margin-left: 24px;
-  }
-
-  .home-header .header-login {
-    display: inline-flex;
-  }
-
-  .home-header .nav-login-mobile {
-    display: none;
   }
 }
 

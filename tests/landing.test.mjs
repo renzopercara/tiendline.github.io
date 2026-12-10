@@ -25,6 +25,18 @@ test('uses the official PuntoVenta product icon with alt text', () => {
   )
 })
 
+test('top header exposes a single PuntoVenta action and no duplicated login/start CTAs', () => {
+  const header = html.match(/<header\b[\s\S]*?<\/header>/i)?.[0]
+  assert.ok(header, 'missing <header>')
+  assert.ok(!/\bIngresar\b/.test(header), 'header must not render Ingresar')
+  assert.ok(!/Empezar ahora/.test(header), 'header must not render Empezar ahora')
+
+  const productAnchors =
+    header.match(/<a\b[^>]*href="https:\/\/www\.puntoventa\.com\.ar"[^>]*>/g) || []
+  assert.equal(productAnchors.length, 1, 'header must expose exactly one product action')
+  assert.match(header, /Ir a PuntoVenta/, 'header product action must name PuntoVenta')
+})
+
 test('has no wrong-domain or legacy product links', () => {
   assert.ok(!/puntoventa\.com(?!\.ar)/.test(html), 'puntoventa.com without .ar')
   assert.ok(!html.includes('tiendline.com/event-pos'), 'must not link to tiendline.com/event-pos')
