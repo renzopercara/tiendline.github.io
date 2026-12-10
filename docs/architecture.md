@@ -4,8 +4,9 @@
 
 `tiendline.github.io` es el sitio corporativo público de Tiendline, publicado con
 GitHub Pages en **https://www.tiendline.com/** (archivo `CNAME`). Es un sitio
-estático: HTML, CSS y JavaScript sin framework, sin `package.json` y sin etapa de
-build. Los archivos se publican tal como están en la rama principal.
+estático: HTML, CSS y JavaScript sin framework y sin etapa de build. Los archivos
+se publican tal como están en la rama principal. Incluye un arnés de pruebas sin
+dependencias (`npm test`) para evitar regresiones de marca y de enlaces.
 
 ## Estructura
 
@@ -47,12 +48,36 @@ igual y los controles que dependen de JS se ocultan.
 
 - Canonical único: `https://www.tiendline.com/`.
 - `index.html` es indexable; `404.html` tiene `noindex, follow`.
-- JSON-LD con `Organization`, `WebSite` y `ProfessionalService` en `@graph`.
+- JSON-LD con `Organization`, `WebSite`, `SoftwareApplication` (PuntoVenta) y `Service` en `@graph`.
 - Open Graph y Twitter Card con imagen absoluta de 1200×630.
 - `robots.txt` bloquea `/sites/` (demos y sitios de clientes alojados en
   subdirectorios) y `/prepros-6.config`.
 - El sitemap contiene solo la home. Si se agregan páginas públicas nuevas, deben
   sumarse al sitemap y recibir canonical propio.
+
+## Producto (PuntoVenta)
+
+El producto de punto de venta se llama **PuntoVenta** y vive en
+**https://www.puntoventa.com.ar/**. Reglas de este repositorio:
+
+- Todas las CTA de entrada al producto (`Empezar ahora`, `Ingresar`,
+  `Ingresar a mi panel`, `Ver módulos`, etc.) apuntan directo a
+  `https://www.puntoventa.com.ar` como un `<a href>` real (funciona sin JS).
+- Los enlaces internos de sección (`#productos`, `#servicios`) se mantienen.
+- La marca propia de Tiendline (logo, nombre, favicon, manifest, header y
+  footer) no cambia: el sitio sigue siendo el corporativo de Tiendline.
+- El icono de producto es el oficial de PuntoVenta. Los archivos de
+  `assets/images/brand/puntoventa/` son copias byte a byte de los que publica
+  `https://www.puntoventa.com.ar` (mismo sha256), sin redibujar ni re-exportar.
+- La ruta heredada `/event-pos` (y subrutas) en los hosts de Tiendline la
+  resuelve Nginx hacia la app Next, que responde `308` a
+  `https://www.puntoventa.com.ar/`; no se generan enlaces nuevos a esa ruta.
+- La relación es de una sola vía: Tiendline puede enlazar a PuntoVenta, pero
+  las respuestas de PuntoVenta no deben contener `tiendline.com`.
+
+El guard `tests/rebrand-guard.test.mjs` falla si vuelve a aparecer el nombre
+anterior del producto en archivos activos; las excepciones se listan en
+`tests/rebrand-allowlist.json`.
 
 ## Favicons
 
@@ -99,6 +124,8 @@ python3 -m json.tool assets/lang/es.json
 python3 -m json.tool assets/lang/en.json
 python3 -m json.tool assets/images/brand/web/site.webmanifest
 xmllint --noout sitemap.xml   # si xmllint está disponible
+npm run lint                  # sintaxis JS + JSON + guard
+npm run test:puntoventa       # rebrand, CTA, metadata y assets oficiales
 ```
 
 El sitio debe revisarse en 320, 375, 390, 430, 768, 1024, 1440 y 1920 px, con

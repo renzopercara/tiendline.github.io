@@ -1,0 +1,8 @@
+{
+  "allow": [
+    {
+      "path": "assets/images/brand/web/festicaja-og.png",
+      "reason": "Legacy binary social image filename that is no longer referenced by any page. Kept only to avoid breaking external embeds/caches; it is not user-visible and not served as product branding."
+    }
+  ]
+}
